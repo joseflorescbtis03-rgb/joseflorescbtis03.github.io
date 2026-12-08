@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoMayor | Catálogo de cursos</title>
+    <link rel="stylesheet" href="Catalogo.css">
+</head>
+
+<body>
+
+<div class="aplicacion">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="barra-lateral">
+
+        <a href="Portada.html" class="logotipo">
+            <img src="foto.png" alt="Logotipo de TecnoMayor"
+                 class="imagen-logo"
+                 onerror="this.src='https://placehold.co/40x40/061b8f/ffffff?text=TM'">
+            <span>TecnoMayor</span>
+        </a>
+
+        <p class="titulo-menu">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+
+            <a href="Portada.html" class="elemento-menu">
+                <span class="icono-menu">🏠</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="Catalogo.html" class="elemento-menu activo">
+                <span class="icono-menu">📚</span>
+                <span>Cursos</span>
+            </a>
+
+            <a href="Carrito.html" class="elemento-menu">
+                <span class="icono-menu">🛒</span>
+                <span>Mi Carrito</span>
+                <span class="insignia-carrito" id="contador-sidebar">0</span>
+            </a>
+
+            <a href="Perfil.html" class="elemento-menu">
+                <span class="icono-menu">👤</span>
+                <span>Mi perfil</span>
+            </a>
+            <a href="MiProgreso.html" class="elemento-menu">
+                <span class="icono-menu">📊</span>
+                <span>Mi progreso</span>
+            </a>
+
+        </nav>
+
+        <div class="ayuda">
+            <div class="ayuda-icono">?</div>
+            <h3>¿Necesitas ayuda?</h3>
+            <p>Estamos aquí para acompañarte en tu aprendizaje.</p>
+            <a href="mailto:soporte@tecnomayor.com">Contactar soporte</a>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+
+        <header class="barra-superior">
+
+            <div class="encabezado">
+
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 8px;">
+                    <a href="formulario.html" class="btn-regresar" title="Regresar">&#8592;</a>
+                    <p class="subtitulo" style="margin: 0;">PLATAFORMA DE APRENDIZAJE</p>
+                </div>
+
+                <h1>Explora tus cursos</h1>
+                <p class="descripcion">Aprende nuevas habilidades digitales a tu propio ritmo.</p>
+
+            </div>
+
+            <a href="Carrito.html" class="boton-carrito-head">
+                <span class="icono-carro">🛒</span>
+                <span class="texto-carro">Ver Carrito</span>
+                <span class="badge-count" id="badge-head">0</span>
+            </a>
+
+        </header>
+
+
+        <!-- PANEL DESTACADO -->
+        <section class="panel-destacado">
+
+            <div class="texto-destacado">
+
+                <span class="etiqueta">TU APRENDIZAJE COMIENZA AQUÍ</span>
+
+                <h2>La tecnología está al alcance de todos</h2>
+
+                <p>
+                    Descubre cursos prácticos y avanzados para utilizar
+                    la tecnología con total seguridad y autonomía.
+                </p>
+
+                <a href="#catalogo" class="boton-destacado">Explorar cursos →</a>
+
+            </div>
+
+            <img src="tec.jpg"
+                 alt="Persona aprendiendo tecnología"
+                 class="imagen-destacada"
+                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80'">
+
+        </section>
+
+
+        <!-- CATÁLOGO DE CURSOS -->
+        <section class="seccion-cursos" id="catalogo">
+
+            <div class="titulo-seccion">
+
+                <div>
+                    <h2>Catálogo de Cursos Disponibles</h2>
+                    <p>Agrega los cursos a tu carrito para procesar tu inscripción.</p>
+                </div>
+
+            </div>
+
+
+            <div class="catalogo-cursos" id="lista-cursos">
+
+
+                <!-- CURSO 1 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="utel.jfif"
+                             alt="Uso de celular"
+                             onerror="this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80'">
+
+                        <span class="etiqueta-nivel nivel-principiante">Principiante</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">TECNOLOGÍA BÁSICA</span>
+
+                        <h3>Uso de celular y aplicaciones</h3>
+
+                        <p>Aprende a utilizar tu teléfono y sus funciones principales.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 1 mes
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso gratuito">Gratuito</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(1)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(1, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CURSO 2 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="Wh.jpg"
+                             alt="WhatsApp"
+                             onerror="this.src='https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=600&q=80'">
+
+                        <span class="etiqueta-nivel nivel-principiante">Principiante</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">COMUNICACIÓN</span>
+
+                        <h3>WhatsApp para la familia</h3>
+
+                        <p>Envía mensajes, fotografías y realiza videollamadas.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 3 semanas
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso gratuito">Gratuito</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(2)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(2, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CURSO 3 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+                             alt="Computadora">
+
+                        <span class="etiqueta-nivel nivel-principiante">Principiante</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">TECNOLOGÍA BÁSICA</span>
+
+                        <h3>Computadora básica</h3>
+
+                        <p>Familiarízate con el teclado, el ratón y los programas iniciales.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 3 semanas
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso gratuito">Gratuito</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(3)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(3, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CURSO 4 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80"
+                             alt="Banca en línea">
+
+                        <span class="etiqueta-nivel nivel-intermedio">Intermedio</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">FINANZAS</span>
+
+                        <h3>Banco en línea y transferencias</h3>
+
+                        <p>Conoce cómo consultar tu cuenta y hacer compras de forma segura.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 1 mes
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso">$150 MXN</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(4)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(4, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CURSO 5 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80"
+                             alt="Seguridad digital">
+
+                        <span class="etiqueta-nivel nivel-intermedio">Intermedio</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">SEGURIDAD</span>
+
+                        <h3>Seguridad y prevención de fraudes</h3>
+
+                        <p>Protege tus contraseñas y evita engaños en internet y llamadas.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 2 semanas
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso">$200 MXN</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(5)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(5, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CURSO 6 -->
+                <article class="tarjeta-curso">
+
+                    <div class="imagen-curso">
+
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80"
+                             alt="Creación de contenido digital">
+
+                        <span class="etiqueta-nivel nivel-avanzado">Avanzado</span>
+
+                    </div>
+
+                    <div class="informacion-curso">
+
+                        <span class="categoria-curso">REDES SOCIALES</span>
+
+                        <h3>Creación de contenido digital</h3>
+
+                        <p>Aprende a editar fotos, subir videos y administrar grupos comunitarios.</p>
+
+                        <p class="duracion-curso">
+                            <span>Duración:</span> 1 mes
+                        </p>
+
+                        <div class="pie-tarjeta">
+
+                            <span class="precio-curso">$250 MXN</span>
+
+                            <button class="btn-modalidad" onclick="mostrarModalidad(6)">
+                                Modalidad ℹ️
+                            </button>
+
+                            <button class="btn-agregar" onclick="agregarAlCarrito(6, this)">
+                                Agregar 🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- VENTANA MODAL PARA LA INFORMACIÓN DE MODALIDAD -->
+        <div id="modalModalidad" class="modal-overlay" style="display: none;">
+
+            <div class="modal-contenido">
+
+                <button class="modal-cerrar" onclick="cerrarModalidad()">
+                    &times;
+                </button>
+
+                <img id="modalImg" src="" alt="Imagen del curso" class="modal-imagen">
+
+                <h3 id="modalTitulo"></h3>
+
+                <p id="modalTexto" style="white-space: pre-line;"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pie-pagina">
+
+            <p>
+                Desarrollado por: Jose Daniel Flores Sanchez |
+                Neptali Cuapio Aguila |
+                Jaret Tecuapacho Cuatepitzi
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // ARCHIVO PHP QUE ADMINISTRA EL CARRITO
+    const URL_CARRITO = "guardar_carrito.php";
+
+
+    // ACTUALIZAR LOS CONTADORES DEL CARRITO
+    async function actualizarContadores() {
+
+        try {
+
+            const respuesta = await fetch(URL_CARRITO, {
+                method: "GET",
+                cache: "no-store"
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.exito) {
+                throw new Error(resultado.mensaje || "No se pudo consultar el carrito.");
+            }
+
+            const total = resultado.total || 0;
+
+            document.getElementById("contador-sidebar").textContent = total;
+            document.getElementById("badge-head").textContent = total;
+
+        } catch (error) {
+
+            console.error("Error al actualizar el carrito:", error);
+
+        }
+
+    }
+
+
+    // AGREGAR UN CURSO AL CARRITO DE LA BASE DE DATOS
+    async function agregarAlCarrito(idCatalogo, boton) {
+
+        if (boton && boton.disabled) {
+            return;
+        }
+
+        let textoAnterior = "";
+
+        if (boton) {
+
+            textoAnterior = boton.textContent;
+            boton.disabled = true;
+            boton.textContent = "Agregando...";
+
+        }
+
+        try {
+
+            const respuesta = await fetch(URL_CARRITO, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    accion: "agregar",
+                    idCatalogo: idCatalogo
+                })
+
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.exito) {
+
+                throw new Error(
+                    resultado.mensaje || "No se pudo agregar el curso."
+                );
+
+            }
+
+            // ACTUALIZAR LOS CONTADORES
+            await actualizarContadores();
+
+            alert("¡El curso se agregó correctamente a tu carrito!");
+
+        } catch (error) {
+
+            console.error("Error al agregar el curso:", error);
+
+            alert(
+                error.message ||
+                "Ocurrió un error al agregar el curso. Verifica tu conexión."
+            );
+
+        } finally {
+
+            if (boton) {
+
+                boton.disabled = false;
+                boton.textContent = textoAnterior;
+
+            }
+
+        }
+
+    }
+
+
+    // MOSTRAR LA INFORMACIÓN DE MODALIDAD
+    function mostrarModalidad(id) {
+
+        let duracion = "";
+        let titulo = "";
+        let informacion = "";
+        let imagenSrc = "";
+
+
+        switch (id) {
+
+            case 1:
+
+                titulo = "USO DE CELULAR Y APLICACIONES";
+
+                informacion = "Modalidad: Tutoriales y videos.\n\nAprenderás mediante videos explicativos a utilizar las funciones de tu celular y sus aplicaciones de manera sencilla.";
+
+                imagenSrc = "utel.jfif";
+                duracion = "1 mes";
+
+                break;
+
+
+            case 2:
+
+                titulo = "WHATSAPP PARA LA FAMILIA";
+
+                informacion = "Modalidad: Videos prácticos.\n\nAprenderás paso a paso a enviar mensajes, fotografías, realizar videollamadas y crear grupos familiares.";
+
+                imagenSrc = "Wh.jpg";
+                duracion = "3 semanas";
+
+                break;
+
+
+            case 3:
+
+                titulo = "COMPUTADORA BÁSICA";
+
+                informacion = "Modalidad: Tutoriales guiados.\n\nAprenderás a utilizar el teclado, ratón, escritorio y programas básicos mediante explicaciones y prácticas visuales.";
+
+                imagenSrc = "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80";
+                duracion = "3 semanas";
+
+                break;
+
+
+            case 4:
+
+                titulo = "BANCO EN LÍNEA Y TRANSFERENCIAS";
+
+                informacion = "Modalidad: Videos explicativos y orientación en línea.\n\nConocerás cómo consultar cuentas, realizar transferencias y utilizar servicios bancarios de manera segura.";
+
+                imagenSrc = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80";
+                duracion = "1 mes";
+
+                break;
+
+
+            case 5:
+
+                titulo = "SEGURIDAD Y PREVENCIÓN DE FRAUDES";
+
+                informacion = "Modalidad: Tutoriales educativos.\n\nAprenderás a reconocer fraudes, proteger contraseñas y evitar engaños en internet y llamadas telefónicas.";
+
+                imagenSrc = "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80";
+                duracion = "2 semanas";
+
+                break;
+
+
+            case 6:
+
+                titulo = "CREACIÓN DE CONTENIDO DIGITAL";
+
+                informacion = "Modalidad: Clases en línea y videos.\n\nAprenderás a editar fotografías, crear videos y administrar redes sociales mediante tutoriales prácticos.";
+
+                imagenSrc = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80";
+                duracion = "1 mes";
+
+                break;
+
+            default:
+
+                alert("No se encontró la información del curso.");
+                return;
+
+        }
+
+
+        informacion += "\n\nDuración: " + duracion;
+
+        document.getElementById("modalTitulo").textContent = titulo;
+
+        document.getElementById("modalTexto").textContent = informacion;
+
+        document.getElementById("modalImg").src = imagenSrc;
+
+        document.getElementById("modalModalidad").style.display = "flex";
+
+    }
+
+
+    // CERRAR LA VENTANA MODAL
+    function cerrarModalidad() {
+
+        document.getElementById("modalModalidad").style.display = "none";
+
+    }
+
+
+    // CARGAR LOS CONTADORES CUANDO SE ABRE EL CATÁLOGO
+    document.addEventListener("DOMContentLoaded", function() {
+
+        actualizarContadores();
+
+    });
+
+</script>
+
+</body>
+</html>

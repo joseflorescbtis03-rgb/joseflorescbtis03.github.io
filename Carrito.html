@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TecnoMayor | Carrito de Compras</title>
+
+    <link rel="stylesheet" href="Catalogo.css">
+
+</head>
+
+<body>
+
+<div class="aplicacion">
+
+    <!-- MENU LATERAL -->
+
+    <aside class="barra-lateral">
+
+        <a href="Portada.html" class="logotipo">
+
+            <img src="foto.png"
+                 alt="Logotipo de TecnoMayor"
+                 class="imagen-logo"
+                 onerror="this.src='https://placehold.co/40x40/061b8f/ffffff?text=TM'">
+
+            <span>TecnoMayor</span>
+
+        </a>
+
+        <p class="titulo-menu">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+
+            <a href="Portada.html" class="elemento-menu">
+
+                <span class="icono-menu">🏠</span>
+                <span>Inicio</span>
+
+            </a>
+
+            <a href="Catalogo.html" class="elemento-menu">
+
+                <span class="icono-menu">📚</span>
+                <span>Cursos</span>
+
+            </a>
+
+            <a href="Carrito.html" class="elemento-menu activo">
+
+                <span class="icono-menu">🛒</span>
+                <span>Mi Carrito</span>
+
+                <span class="insignia-carrito" id="contador-sidebar">
+                    0
+                </span>
+
+            </a>
+
+            <a href="Perfil.html" class="elemento-menu">
+                <span class="icono-menu">👤</span>
+                <span>Mi perfil</span>
+            </a>
+            
+            <a href="MiProgreso.html" class="elemento-menu">
+                <span class="icono-menu">📊</span>
+                <span>Mi progreso</span>
+
+        </nav>
+
+        <div class="ayuda">
+
+            <div class="ayuda-icono">?</div>
+
+            <h3>¿Necesitas ayuda?</h3>
+
+            <p>
+                Estamos aquí para acompañarte en tu aprendizaje.
+            </p>
+
+            <a href="mailto:soporte@tecnomayor.com">
+                Contactar soporte
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="contenido-principal">
+
+        <header class="barra-superior">
+
+            <div class="encabezado">
+
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 8px;">
+
+                    <a href="Catalogo.html"
+                       class="btn-regresar"
+                       title="Volver al catálogo">
+
+                        &#8592;
+
+                    </a>
+
+                    <p class="subtitulo" style="margin: 0;">
+                        PROCESO DE INSCRIPCIÓN
+                    </p>
+
+                </div>
+
+                <h1>Carrito de Cursos Seleccionados</h1>
+
+                <p class="descripcion">
+                    Revisa tus elementos antes de confirmar tu inscripción.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- CARRITO -->
+
+        <section class="seccion-carrito-independiente">
+
+            <div class="layout-carrito">
+
+                <div class="columna-lista">
+
+                    <h2>Cursos en tu Carrito</h2>
+
+                    <div id="contenedor-items" class="contenedor-items">
+
+                        <p>Cargando cursos...</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESUMEN DEL PEDIDO -->
+
+                <div class="columna-pago">
+
+                    <div class="tarjeta-resumen-pago">
+
+                        <h2>Resumen del Pedido</h2>
+
+                        <div class="desglose-linea">
+
+                            <span>Cantidad de Cursos:</span>
+
+                            <strong id="resumen-cantidad">0</strong>
+
+                        </div>
+
+                        <div class="desglose-linea">
+
+                            <span>Subtotal:</span>
+
+                            <strong id="resumen-subtotal">$0.00 MXN</strong>
+
+                        </div>
+
+                        <div class="desglose-linea total-destacado">
+
+                            <span>Total a pagar:</span>
+
+                            <strong id="resumen-total">$0.00 MXN</strong>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn-procesar-pago"
+                                onclick="procesarPago()">
+
+                            Confirmar e Inscribirse
+
+                        </button>
+
+                        <p id="mensaje-pago" class="mensaje-pago"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIE DE PAGINA -->
+
+        <footer class="pie-pagina">
+
+            <p>
+                Desarrollado por:
+                Jose Daniel Flores Sanchez |
+                Neptali Cuapio Aguila |
+                Jaret Tecuapacho Cuatepitzi
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script>
+
+// =====================================
+// VARIABLES
+// =====================================
+
+let carritoActual = [];
+
+let operacionEnCurso = false;
+
+
+// =====================================
+// FORMATO DE PRECIOS
+// =====================================
+
+function formatoPrecio(precio) {
+
+    return new Intl.NumberFormat("es-MX", {
+
+        style: "currency",
+
+        currency: "MXN",
+
+        minimumFractionDigits: 2,
+
+        maximumFractionDigits: 2
+
+    }).format(Number(precio));
+
+}
+
+
+// =====================================
+// COMUNICACION CON PHP
+// =====================================
+
+async function enviarAccion(datos) {
+
+    const respuesta = await fetch("guardar_carrito.php", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type": "application/json"
+
+        },
+
+        credentials: "same-origin",
+
+        body: JSON.stringify(datos)
+
+    });
+
+    const resultado = await respuesta.json();
+
+    if (respuesta.status === 401) {
+
+        alert("Tu sesión ha finalizado. Inicia sesión nuevamente.");
+
+        window.location.href = "Inicio de sesion.html";
+
+        throw new Error("Sesión no iniciada.");
+
+    }
+
+    if (!respuesta.ok || !resultado.exito) {
+
+        throw new Error(
+            resultado.mensaje || "No se pudo completar la operación."
+        );
+
+    }
+
+    return resultado;
+
+}
+
+
+// =====================================
+// OBTENER PRODUCTOS DESDE MARIADB
+// =====================================
+
+async function obtenerCarrito() {
+
+    const respuesta = await fetch("guardar_carrito.php", {
+
+        method: "GET",
+
+        credentials: "same-origin",
+
+        cache: "no-store"
+
+    });
+
+    const resultado = await respuesta.json();
+
+    if (respuesta.status === 401) {
+
+        alert("Debes iniciar sesión para consultar tu carrito.");
+
+        window.location.href = "Inicio de sesion.html";
+
+        throw new Error("Sesión no iniciada.");
+
+    }
+
+    if (!respuesta.ok || !resultado.exito) {
+
+        throw new Error(
+            resultado.mensaje || "No se pudo consultar el carrito."
+        );
+
+    }
+
+    return resultado;
+
+}
+
+
+// =====================================
+// CARGAR CARRITO
+// =====================================
+
+async function cargarCarritoUI() {
+
+    const contenedor = document.getElementById("contenedor-items");
+
+    const mensaje = document.getElementById("mensaje-pago");
+
+    contenedor.textContent = "Consultando tus cursos...";
+
+    try {
+
+        const resultado = await obtenerCarrito();
+
+        carritoActual = resultado.items;
+
+        contenedor.innerHTML = "";
+
+        let totalUnidades = 0;
+
+        let totalPagar = 0;
+
+
+        // MOSTRAR PRODUCTOS
+
+        carritoActual.forEach(function(item) {
+
+            const cantidad = Number(item.cantidad);
+
+            const precio = Number(item.precio);
+
+            const subtotal = Number(item.subtotal);
+
+            totalUnidades += cantidad;
+
+            totalPagar += subtotal;
+
+
+            // TARJETA DEL PRODUCTO
+
+            const tarjeta = document.createElement("div");
+
+            tarjeta.className = "item-carrito-card";
+
+
+            // INFORMACION
+
+            const informacion = document.createElement("div");
+
+            informacion.className = "item-info";
+
+
+            const nombre = document.createElement("h3");
+
+            nombre.textContent = item.producto;
+
+
+            const precioUnidad = document.createElement("span");
+
+            precioUnidad.className = "item-precio";
+
+            precioUnidad.textContent = precio === 0
+                ? "Gratuito"
+                : formatoPrecio(precio) + " por unidad";
+
+
+            const duracion = document.createElement("p");
+
+            duracion.className = "item-duracion";
+
+            duracion.textContent =
+                "Duración: " + (item.duracion || "No especificada");
+
+
+            const subtotalProducto = document.createElement("p");
+
+            subtotalProducto.className = "item-subtotal";
+
+            subtotalProducto.textContent =
+                "Subtotal: " + formatoPrecio(subtotal);
+
+
+            informacion.appendChild(nombre);
+
+            informacion.appendChild(precioUnidad);
+
+            informacion.appendChild(duracion);
+
+            informacion.appendChild(subtotalProducto);
+
+
+            // CONTROLES
+
+            const acciones = document.createElement("div");
+
+            acciones.className = "item-acciones";
+
+
+            const controles = document.createElement("div");
+
+            controles.className = "controles-cantidad";
+
+
+            // RESTAR
+
+            const botonMenos = document.createElement("button");
+
+            botonMenos.type = "button";
+
+            botonMenos.className = "btn-cantidad";
+
+            botonMenos.textContent = "−";
+
+            botonMenos.disabled = cantidad <= 1 || operacionEnCurso;
+
+            botonMenos.addEventListener("click", function() {
+
+                cambiarCantidad(item.idCarrito, cantidad - 1);
+
+            });
+
+
+            // CANTIDAD ACTUAL
+
+            const numeroCantidad = document.createElement("span");
+
+            numeroCantidad.className = "cantidad-valor";
+
+            numeroCantidad.textContent = cantidad;
+
+
+            // SUMAR
+
+            const botonMas = document.createElement("button");
+
+            botonMas.type = "button";
+
+            botonMas.className = "btn-cantidad";
+
+            botonMas.textContent = "+";
+
+            botonMas.disabled = cantidad >= 99 || operacionEnCurso;
+
+            botonMas.addEventListener("click", function() {
+
+                cambiarCantidad(item.idCarrito, cantidad + 1);
+
+            });
+
+
+            controles.appendChild(botonMenos);
+
+            controles.appendChild(numeroCantidad);
+
+            controles.appendChild(botonMas);
+
+
+            // ELIMINAR
+
+            const botonEliminar = document.createElement("button");
+
+            botonEliminar.type = "button";
+
+            botonEliminar.className = "btn-eliminar";
+
+            botonEliminar.textContent = "Quitar ❌";
+
+            botonEliminar.disabled = operacionEnCurso;
+
+            botonEliminar.addEventListener("click", function() {
+
+                eliminarItem(item.idCarrito);
+
+            });
+
+
+            acciones.appendChild(controles);
+
+            acciones.appendChild(botonEliminar);
+
+
+            tarjeta.appendChild(informacion);
+
+            tarjeta.appendChild(acciones);
+
+            contenedor.appendChild(tarjeta);
+
+        });
+
+
+        // ACTUALIZAR CONTADORES
+
+        document.getElementById("contador-sidebar").textContent =
+            totalUnidades;
+
+
+        // ACTUALIZAR RESUMEN
+
+        document.getElementById("resumen-cantidad").textContent =
+            totalUnidades;
+
+        document.getElementById("resumen-subtotal").textContent =
+            formatoPrecio(totalPagar);
+
+        document.getElementById("resumen-total").textContent =
+            formatoPrecio(totalPagar);
+
+
+        // CARRITO VACIO
+
+        if (carritoActual.length === 0) {
+
+            contenedor.innerHTML = `
+
+                <div class="carrito-vacio-box">
+
+                    <p>Tu carrito está vacío.</p>
+
+                    <a href="Catalogo.html" class="btn-volver-catalogo">
+
+                        Ver Catálogo de Cursos
+
+                    </a>
+
+                </div>
+
+            `;
+
+        }
+
+    } catch (error) {
+
+        console.error("Error al cargar carrito:", error);
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio-box">
+
+                <p>No se pudieron cargar los cursos.</p>
+
+                <p>Comprueba la conexión con el servidor.</p>
+
+            </div>
+
+        `;
+
+        mensaje.className = "mensaje-pago error";
+
+        mensaje.textContent = error.message;
+
+    }
+
+}
+
+
+// =====================================
+// CAMBIAR CANTIDAD
+// =====================================
+
+
+// =====================================
+// CONFIRMAR INSCRIPCION
+// =====================================
+
+async function procesarPago() {
+
+    const mensaje = document.getElementById("mensaje-pago");
+
+    if (operacionEnCurso) {
+        return;
+    }
+
+    if (carritoActual.length === 0) {
+
+        mensaje.className = "mensaje-pago error";
+
+        mensaje.textContent =
+            "Agrega al menos un curso para continuar.";
+
+        return;
+
+    }
+
+    const confirmar = confirm(
+        "¿Estás seguro de confirmar tu inscripción a estos cursos?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    operacionEnCurso = true;
+
+    mensaje.className = "mensaje-pago";
+    mensaje.textContent = "Procesando tu inscripción...";
+
+    try {
+
+        const resultado = await enviarAccion({
+
+            accion: "confirmar"
+
+        });
+
+        mensaje.className = "mensaje-pago exito";
+
+        mensaje.textContent = resultado.mensaje;
+
+        alert(resultado.mensaje);
+
+        await cargarCarritoUI();
+
+    } catch (error) {
+
+        mensaje.className = "mensaje-pago error";
+
+        mensaje.textContent = error.message;
+
+    } finally {
+
+        operacionEnCurso = false;
+
+        await cargarCarritoUI();
+
+    }
+
+}
+
+
+
+// =====================================
+// INICIAR INTERFAZ
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    cargarCarritoUI();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | TecnoMayor</title>
+
+    <link rel="stylesheet" href="construccion.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+
+            <div class="logo">
+                <h2>TecnoMayor</h2>
+                <p>Panel de administración</p>
+            </div>
+
+            <div class="menu">
+                <h3>Menú</h3>
+
+                <button id="btnCreate" class="opcion">
+                    Create
+                </button>
+
+                <button id="btnEliminar" class="opcion">
+                    Eliminar
+                </button>
+
+                <button id="btnActualizar" class="opcion">
+                    Actualizar
+                </button>
+
+                <button id="btnConsultas" class="opcion">
+                    Consultas
+                </button>
+            </div>
+
+        </aside>
+
+        <main class="contenido">
+
+            <!-- INICIO -->
+
+            <section id="inicio" class="panel">
+                <h1>Bienvenido</h1>
+                <p>Selecciona una opción del menú.</p>
+            </section>
+
+            <!-- CREATE -->
+
+            <section id="crear" class="panel oculto">
+
+                <h1>Create</h1>
+                <p class="descripcion">Registrar nuevo producto</p>
+
+                <form id="formCrear">
+
+                    <div class="campo">
+                        <label>ID Carrito</label>
+                        <input type="text" id="idCarrito"
+                               placeholder="Se genera automáticamente"
+                               readonly>
+                    </div>
+
+                    <div class="campo">
+                        <label for="producto">Producto</label>
+                        <input type="text" id="producto"
+                               maxlength="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="precio">Precio</label>
+                        <input type="number" id="precio"
+                               min="0" step="1" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cantidad">Cantidad</label>
+                        <input type="number" id="cantidad"
+                               min="1" step="1" required>
+                    </div>
+
+                    <button type="submit" class="btn-guardar">
+                        Guardar
+                    </button>
+
+                    <p id="mensaje" class="mensaje"></p>
+
+                </form>
+
+            </section>
+
+            <!-- ELIMINAR -->
+
+            <section id="eliminar" class="panel oculto">
+
+                <h1>Eliminar producto</h1>
+                <p class="descripcion">Eliminar un registro de la base de datos</p>
+
+                <div class="campo">
+                    <label for="idEliminar">ID Carrito</label>
+                    <input type="number" id="idEliminar"
+                           placeholder="Escribe el ID del registro">
+                </div>
+
+                <button type="button" id="btnBuscar" class="btn-guardar">
+                    Consultar producto
+                </button>
+
+                <div class="campo">
+                    <label for="productoEliminar">Producto</label>
+                    <input type="text" id="productoEliminar" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="precioEliminar">Precio</label>
+                    <input type="text" id="precioEliminar" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidadEliminar">Cantidad</label>
+                    <input type="text" id="cantidadEliminar" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="subtotalEliminar">Subtotal</label>
+                    <input type="text" id="subtotalEliminar" readonly>
+                </div>
+
+                <button type="button" id="btnEliminarProducto"
+                        class="btn-guardar">
+                    Eliminar producto
+                </button>
+
+                <p id="mensajeEliminar" class="mensaje"></p>
+
+            </section>
+
+            <!-- ACTUALIZAR -->
+
+            <section id="actualizar" class="panel oculto">
+
+                <h1>Actualizar producto</h1>
+                <p class="descripcion">
+                    Modificar información de un curso del catálogo
+                </p>
+
+                <div class="campo">
+                    <label for="idActualizar">ID del producto</label>
+
+                    <input type="number" id="idActualizar"
+                           placeholder="Escribe el ID del curso"
+                           min="1">
+                </div>
+
+                <button type="button" id="btnBuscarActualizar"
+                        class="btn-guardar">
+                    Buscar producto
+                </button>
+
+                <form id="formActualizar" class="oculto">
+
+                    <div class="campo">
+                        <label for="idCatalogoActualizar">
+                            ID Catálogo
+                        </label>
+
+                        <input type="text" id="idCatalogoActualizar"
+                               readonly>
+                    </div>
+
+                    <div class="campo">
+                        <label for="productoActualizar">
+                            Nombre del curso
+                        </label>
+
+                        <input type="text" id="productoActualizar"
+                               maxlength="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="costoActualizar">
+                            Precio del curso
+                        </label>
+
+                        <input type="number" id="costoActualizar"
+                               min="0" step="0.01" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="duracionActualizar">
+                            Duración del curso
+                        </label>
+
+                        <input type="text" id="duracionActualizar"
+                               maxlength="100" required>
+                    </div>
+
+                    <button type="submit" class="btn-guardar">
+                        Guardar cambios
+                    </button>
+
+                </form>
+
+                <p id="mensajeActualizar" class="mensaje"></p>
+
+            </section>
+
+            <!-- CONSULTAS -->
+
+            <section id="consultas" class="panel oculto">
+
+                <h1>Consultas</h1>
+
+                <p class="descripcion">
+                    Buscar registros de la tabla Carrito
+                </p>
+
+                <div class="campo">
+                    <label for="buscarConsulta">
+                        Producto, duración o ID de usuario
+                    </label>
+
+                    <input type="text" id="buscarConsulta"
+                           placeholder="Escribe lo que deseas buscar">
+                </div>
+
+                <button type="button" id="btnBuscarConsulta"
+                        class="btn-guardar">
+                    Buscar
+                </button>
+
+                <div id="resultadosConsulta"></div>
+
+                <p id="mensajeConsulta" class="mensaje"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="construccion.js"></script>
+
+</body>
+</html>
