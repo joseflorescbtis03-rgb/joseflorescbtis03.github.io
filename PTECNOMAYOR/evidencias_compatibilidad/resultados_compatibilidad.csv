@@ -1,0 +1,10 @@
+﻿Proyecto,Tipo de prueba,Fecha,Página,Dispositivo,Resolución,Ancho de ventana,Ancho del contenido,Desbordamiento horizontal,Resultado
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Portada.html,Computadora,1366 x 768,1366,1366,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Portada.html,Tableta,768 x 1024,768,768,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Portada.html,Celular,390 x 844,390,390,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,formulario.html,Computadora,1366 x 768,1351,1351,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,formulario.html,Tableta,768 x 1024,753,753,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,formulario.html,Celular,390 x 844,375,691,Sí,Requiere corrección
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Catalogo.html,Computadora,1366 x 768,1351,1351,No,Correcto
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Catalogo.html,Tableta,768 x 1024,753,873,Sí,Requiere corrección
+TecnoMayor,Prueba no funcional - Compatibilidad responsiva,18/10/2026,Catalogo.html,Celular,390 x 844,375,873,Sí,Requiere corrección

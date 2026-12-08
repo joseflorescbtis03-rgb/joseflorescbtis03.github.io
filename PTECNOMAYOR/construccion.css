@@ -1,0 +1,282 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #eef3f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor {
+    width: 92%;
+    max-width: 1100px;
+    min-height: 600px;
+    background: white;
+    display: flex;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* MENU LATERAL */
+
+.menu-lateral {
+    width: 260px;
+    background: #123f70;
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.logo h2 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #c9d9ed;
+}
+
+.menu h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+    padding-left: 10px;
+}
+
+.opcion {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.opcion:hover,
+.opcion.activa {
+    background: #2676bd;
+}
+
+/* CONTENIDO */
+
+.contenido {
+    flex: 1;
+    padding: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    width: 100%;
+    max-width: 550px;
+}
+
+.oculto {
+    display: none;
+}
+
+.panel h1 {
+    color: #123f70;
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.panel p {
+    text-align: center;
+    color: #777;
+}
+
+.descripcion {
+    margin-bottom: 30px;
+}
+
+/* FORMULARIO */
+
+.campo {
+    margin-bottom: 17px;
+}
+
+.campo label {
+    display: block;
+    color: #263b50;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.campo input:focus {
+    border-color: #2676bd;
+    box-shadow: 0 0 0 3px rgba(38, 118, 189, 0.12);
+}
+
+/* ID AUTOMATICO */
+
+.campo input:read-only {
+    background: #edf2f7;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* BOTON GUARDAR */
+
+.btn-guardar {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: #1767a9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-guardar:hover {
+    background: #104b7d;
+}
+
+/* MENSAJES */
+
+.mensaje {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    .contenedor {
+        width: 95%;
+        flex-direction: column;
+        margin: 20px 0;
+    }
+
+    .menu-lateral {
+        width: 100%;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+
+    .contenido {
+        padding: 30px 20px;
+    }
+}
+
+
+/* =====================================
+   APARTADO ACTUALIZAR
+===================================== */
+
+#actualizar {
+    width: 100%;
+    max-width: 550px;
+}
+
+#formActualizar {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#actualizar .descripcion {
+    margin-bottom: 25px;
+}
+
+#actualizar .btn-guardar {
+    margin-top: 12px;
+}
+
+/* MENSAJE DE ACTUALIZACION */
+
+#mensajeActualizar {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =====================================
+   APARTADO CONSULTAS
+===================================== */
+
+#consultas {
+    width: 100%;
+    max-width: 550px;
+}
+
+#consultas .descripcion {
+    margin-bottom: 25px;
+}
+
+#resultadosConsulta {
+    width: 100%;
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+#resultadosConsulta table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+#resultadosConsulta th,
+#resultadosConsulta td {
+    padding: 10px;
+    border: 1px solid #dce3eb;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#resultadosConsulta th {
+    background: #123f70;
+    color: white;
+}
+
+#resultadosConsulta tr:nth-child(even) {
+    background: #eef3f9;
+}
+
+#mensajeConsulta {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}

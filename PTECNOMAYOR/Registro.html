@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de usuario - TecnoMayor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Registro.css">
+</head>
+
+<body>
+
+    <main class="form-card">
+
+        <header class="form-header">
+
+            <div class="logo-circle">
+
+                <svg viewBox="0 0 100 100" class="logo-svg">
+
+                    <path d="M 22 34 A 32 32 0 0 1 78 34"
+                        fill="none" stroke="#f07d00"
+                        stroke-width="6.5" stroke-linecap="round"/>
+
+                    <path d="M 33 44 A 20 20 0 0 1 67 44"
+                        fill="none" stroke="#00a0e9"
+                        stroke-width="5.5" stroke-linecap="round"/>
+
+                    <circle cx="50" cy="57" r="9" fill="#007788"/>
+
+                    <path d="M 34 80 C 34 67, 66 67, 66 80 Z"
+                        fill="#007788"/>
+
+                </svg>
+
+                <div class="logo-text">
+
+                    <span class="logo-title">TecnoMayor</span>
+
+                    <span class="logo-subtitle">
+                        TECNOLOGÍA A TU ALCANCE
+                    </span>
+
+                </div>
+
+            </div>
+
+            <h1>Registro de usuario</h1>
+
+        </header>
+
+
+        <!-- FORMULARIO -->
+        <form id="registroForm"
+              action="registrar.php"
+              method="POST"
+              novalidate>
+
+            <div class="form-body">
+
+                <div class="form-grid">
+
+                    <!-- COLUMNA IZQUIERDA -->
+                    <div class="form-column">
+
+                        <div class="input-group">
+
+                            <label for="nombre">Nombre completo</label>
+
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Ej. Neto Neto"
+                                autocomplete="off"
+                            >
+
+                            <span id="error-nombre" class="error-message"></span>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="correo">Correo electrónico</label>
+
+                            <input
+                                type="text"
+                                id="correo"
+                                name="correo"
+                                placeholder="correo@ejemplo.com"
+                                autocomplete="off"
+                            >
+
+                            <span id="error-correo" class="error-message"></span>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="pais">País</label>
+
+                            <select id="pais" name="pais">
+
+                                <option value="" disabled selected>
+                                    Selecciona un país
+                                </option>
+
+                                <option value="Mexico">México</option>
+                                <option value="EEUU">EE. UU.</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Canada">Canadá</option>
+                                <option value="Venezuela">Venezuela</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="input-group checkbox-group">
+
+                            <label class="checkbox-option">
+
+                                <input
+                                    type="checkbox"
+                                    id="mayorEdad"
+                                    name="mayorEdad"
+                                    value="1"
+                                >
+
+                                <span class="checkbox-custom"></span>
+
+                                <span class="checkbox-text">
+                                    Soy mayor de edad
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COLUMNA DERECHA -->
+                    <div class="form-column">
+
+                        <div class="input-group input-group-short">
+
+                            <label for="edad">Edad</label>
+
+                            <input
+                                type="text"
+                                id="edad"
+                                name="edad"
+                                placeholder="00"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="password">Contraseña</label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="••••••••"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="tipoUsuario">Tipo de usuario</label>
+
+                            <select id="tipoUsuario" name="tipoUsuario">
+
+                                <option value="" disabled selected>
+                                    Selecciona una opción
+                                </option>
+
+                                <option value="administrador">
+                                    Administrador
+                                </option>
+
+                                <option value="usuario">
+                                    Usuario
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label class="section-label">Sexo</label>
+
+                            <div class="radio-group">
+
+                                <label class="radio-option">
+
+                                    <input
+                                        type="radio"
+                                        name="sexo"
+                                        value="masculino"
+                                    >
+
+                                    <span class="radio-custom"></span>
+
+                                    <span class="radio-text">
+                                        Masculino
+                                    </span>
+
+                                </label>
+
+
+                                <label class="radio-option">
+
+                                    <input
+                                        type="radio"
+                                        name="sexo"
+                                        value="femenino"
+                                    >
+
+                                    <span class="radio-custom"></span>
+
+                                    <span class="radio-text">
+                                        Femenino
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÓN DE REGISTRO -->
+                <footer class="form-footer">
+
+                    <button type="submit" class="btn-submit">
+
+                        <span>Registrarse</span>
+
+                        <svg viewBox="0 0 24 24"
+                             width="20"
+                             height="20"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+
+                            <polyline points="12 5 19 12 12 19"></polyline>
+
+                        </svg>
+
+                    </button>
+
+                </footer>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- ARCHIVO DE VALIDACIONES -->
+    <script src="validator.js"></script>
+
+
+    <!-- VALIDACIONES DEL FORMULARIO -->
+    <script>
+
+        const formulario = document.getElementById('registroForm');
+
+        const inputNombre = document.getElementById('nombre');
+        const inputCorreo = document.getElementById('correo');
+
+        const spanErrorNombre = document.getElementById('error-nombre');
+        const spanErrorCorreo = document.getElementById('error-correo');
+
+
+        // Mostrar error del nombre
+        function mostrarErrorNombre(mensaje) {
+
+            spanErrorNombre.textContent = mensaje || '';
+
+            if (mensaje) {
+                inputNombre.classList.add('input-error');
+            } else {
+                inputNombre.classList.remove('input-error');
+            }
+
+        }
+
+
+        // Mostrar error del correo
+        function mostrarErrorCorreo(mensaje) {
+
+            spanErrorCorreo.textContent = mensaje || '';
+
+            if (mensaje) {
+                inputCorreo.classList.add('input-error');
+            } else {
+                inputCorreo.classList.remove('input-error');
+            }
+
+        }
+
+
+        // Validar nombre mientras se escribe
+        inputNombre.addEventListener('input', function() {
+
+            const error = validarNombre(this.value);
+
+            mostrarErrorNombre(error);
+
+        });
+
+
+        // Validar correo mientras se escribe
+        inputCorreo.addEventListener('input', function() {
+
+            const error = validarCorreo(this.value);
+
+            mostrarErrorCorreo(error);
+
+        });
+
+
+        // Validar formulario antes de enviarlo
+        formulario.addEventListener('submit', function(e) {
+
+            const nombre = inputNombre.value;
+            const correo = inputCorreo.value;
+
+            const pais = document.getElementById('pais').value;
+            const edad = document.getElementById('edad').value;
+            const password = document.getElementById('password').value;
+            const tipoUsuario = document.getElementById('tipoUsuario').value;
+
+            const mayorEdad = document.getElementById('mayorEdad').checked;
+
+            const sexoSeleccionado = document.querySelector(
+                'input[name="sexo"]:checked'
+            );
+
+            const sexo = sexoSeleccionado ? sexoSeleccionado.value : '';
+
+
+            // Validar nombre
+            let error = validarNombre(nombre);
+
+            if (error) {
+
+                e.preventDefault();
+
+                mostrarErrorNombre(error);
+                inputNombre.focus();
+
+                return;
+
+            } else {
+
+                mostrarErrorNombre(null);
+
+            }
+
+
+            // Validar correo
+            error = validarCorreo(correo);
+
+            if (error) {
+
+                e.preventDefault();
+
+                mostrarErrorCorreo(error);
+                inputCorreo.focus();
+
+                return;
+
+            } else {
+
+                mostrarErrorCorreo(null);
+
+            }
+
+
+            // Validar país
+            error = validarPais(pais);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+                document.getElementById('pais').focus();
+
+                return;
+
+            }
+
+
+            // Validar mayoría de edad
+            error = validarMayorEdad(mayorEdad);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+                document.getElementById('mayorEdad').focus();
+
+                return;
+
+            }
+
+
+            // Validar edad
+            error = validarEdad(edad);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+                document.getElementById('edad').focus();
+
+                return;
+
+            }
+
+
+            // Validar contraseña
+            error = validarPassword(password);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+                document.getElementById('password').focus();
+
+                return;
+
+            }
+
+
+            // Validar tipo de usuario
+            error = validarTipoUsuario(tipoUsuario);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+                document.getElementById('tipoUsuario').focus();
+
+                return;
+
+            }
+
+
+            // Validar sexo
+            error = validarSexo(sexo);
+
+            if (error) {
+
+                e.preventDefault();
+
+                alert(error);
+
+                return;
+
+            }
+
+            // Si todo está correcto, el formulario se envía
+            // automáticamente a registrar.php.
+
+        });
+
+    </script>
+
+</body>
+</html>
